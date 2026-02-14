@@ -1,0 +1,414 @@
+{
+    "version": "2.0",
+    "description": "Skill activation triggers for mdbook-skills project. Controls when skills automatically activate based on keywords and patterns.",
+    "skills": {
+        "ebook-analyzer": {
+            "type": "domain",
+            "enforcement": "suggest",
+            "priority": "high",
+            "description": "Analyze markdown content for ebook readiness with 0-100 scoring",
+            "promptTriggers": {
+                "keywords": [
+                    "analyze",
+                    "check quality",
+                    "ebook ready",
+                    "score",
+                    "분석",
+                    "품질 검사",
+                    "점수",
+                    "검토"
+                ],
+                "intentPatterns": [
+                    "(analyze|check|score).*?(markdown|content|ebook|book)",
+                    "(is it|am I).*?ready.*?(publish|epub|ebook)",
+                    "(품질|내용).*?(검사|분석|확인)",
+                    "(출판|epub).*?준비.*?(됐|확인)"
+                ]
+            }
+        },
+        "content-reassembler": {
+            "type": "domain",
+            "enforcement": "suggest",
+            "priority": "medium",
+            "description": "Reorganize fragmented content with duplicate detection and structure optimization",
+            "promptTriggers": {
+                "keywords": [
+                    "reassemble",
+                    "reorganize",
+                    "deduplicate",
+                    "restructure",
+                    "재구성",
+                    "중복 제거",
+                    "구조 정리"
+                ],
+                "intentPatterns": [
+                    "(reassemble|reorganize|restructure).*?(content|chapters|sections)",
+                    "(remove|find|detect).*?duplicate",
+                    "(중복|구조).*?(제거|정리|최적화)"
+                ]
+            }
+        },
+        "auto-editor": {
+            "type": "domain",
+            "enforcement": "suggest",
+            "priority": "medium",
+            "description": "AI-powered editing for grammar, style, and formatting using xAI/OpenAI",
+            "promptTriggers": {
+                "keywords": [
+                    "edit",
+                    "fix grammar",
+                    "proofread",
+                    "correct",
+                    "polish",
+                    "편집",
+                    "교정",
+                    "문법",
+                    "다듬기"
+                ],
+                "intentPatterns": [
+                    "(edit|fix|correct|polish).*?(grammar|spelling|style|text)",
+                    "(proofread|review).*?(content|text|document)",
+                    "(문법|맞춤법|스타일).*?(수정|교정|확인)",
+                    "(글|텍스트).*?(다듬|교정)"
+                ]
+            }
+        },
+        "content-optimizer": {
+            "type": "domain",
+            "enforcement": "suggest",
+            "priority": "medium",
+            "description": "Convert slide/bullet content to narrative prose using AI",
+            "promptTriggers": {
+                "keywords": [
+                    "optimize",
+                    "convert slides",
+                    "narrative",
+                    "prose",
+                    "expand bullets",
+                    "최적화",
+                    "서술형",
+                    "슬라이드 변환"
+                ],
+                "intentPatterns": [
+                    "(convert|transform).*?(slides|bullets|points).*?(narrative|prose|text)",
+                    "(expand|elaborate).*?(bullets|points|list)",
+                    "(슬라이드|불릿).*?(변환|서술형)",
+                    "(간략|요약).*?(풀어|확장)"
+                ]
+            }
+        },
+        "markdown-merger": {
+            "type": "domain",
+            "enforcement": "suggest",
+            "priority": "high",
+            "description": "Merge multiple markdown files with Obsidian syntax conversion and heading adjustment",
+            "promptTriggers": {
+                "keywords": [
+                    "merge",
+                    "combine",
+                    "join files",
+                    "obsidian",
+                    "wikilink",
+                    "병합",
+                    "합치기",
+                    "파일 결합"
+                ],
+                "intentPatterns": [
+                    "(merge|combine|join).*?(markdown|files|chapters)",
+                    "(convert|process).*?obsidian.*?syntax",
+                    "(마크다운|파일).*?(병합|합치|결합)"
+                ]
+            },
+            "fileTriggers": {
+                "pathPatterns": [
+                    "**/*.md",
+                    "**/chapters/**/*.md",
+                    "**/content/**/*.md"
+                ],
+                "pathExclusions": [
+                    "**/node_modules/**",
+                    "**/.git/**",
+                    "**/.claude/**",
+                    "**/README.md"
+                ]
+            }
+        },
+        "epub-generator": {
+            "type": "domain",
+            "enforcement": "suggest",
+            "priority": "high",
+            "description": "Generate EPUB3 ebooks with syntax highlighting and custom styling",
+            "promptTriggers": {
+                "keywords": [
+                    "epub",
+                    "ebook",
+                    "e-book",
+                    "generate epub",
+                    "create ebook",
+                    "전자책",
+                    "이북",
+                    "epub 생성"
+                ],
+                "intentPatterns": [
+                    "(create|generate|make|build).*?(epub|ebook|e-book)",
+                    "(convert|export).*?(to|into).*?(epub|ebook)",
+                    "(전자책|이북|epub).*?(만들|생성|변환)"
+                ]
+            }
+        },
+        "pdf-generator": {
+            "type": "domain",
+            "enforcement": "suggest",
+            "priority": "high",
+            "description": "Generate PDF documents with professional styling",
+            "promptTriggers": {
+                "keywords": [
+                    "pdf",
+                    "generate pdf",
+                    "create pdf",
+                    "pdf 생성",
+                    "pdf 변환"
+                ],
+                "intentPatterns": [
+                    "(create|generate|make|build).*?pdf",
+                    "(convert|export).*?(to|into).*?pdf",
+                    "pdf.*?(만들|생성|변환)"
+                ]
+            }
+        },
+        "cover-generator": {
+            "type": "domain",
+            "enforcement": "suggest",
+            "priority": "medium",
+            "description": "Generate book cover images with gradients and typography",
+            "promptTriggers": {
+                "keywords": [
+                    "cover",
+                    "book cover",
+                    "generate cover",
+                    "표지",
+                    "커버",
+                    "표지 생성"
+                ],
+                "intentPatterns": [
+                    "(create|generate|make).*?(cover|표지)",
+                    "(book|ebook).*?cover",
+                    "(책|전자책).*?표지"
+                ]
+            }
+        },
+        "content-style-analyzer": {
+            "type": "domain",
+            "enforcement": "suggest",
+            "priority": "medium",
+            "description": "Analyze content and recommend optimal EPUB style, theme, and color scheme",
+            "promptTriggers": {
+                "keywords": [
+                    "style",
+                    "theme",
+                    "color scheme",
+                    "analyze style",
+                    "recommend theme",
+                    "auto style",
+                    "스타일",
+                    "테마",
+                    "색상",
+                    "스타일 분석",
+                    "테마 추천"
+                ],
+                "intentPatterns": [
+                    "(analyze|detect|recommend).*?(style|theme|color)",
+                    "(what|which).*?(style|theme).*?(use|recommend|best)",
+                    "(auto|automatic).*?style",
+                    "(스타일|테마|색상).*?(분석|추천|감지)",
+                    "(어떤|무슨).*?(스타일|테마).*?(적합|추천)"
+                ]
+            }
+        },
+        "docx-generator": {
+            "type": "domain",
+            "enforcement": "suggest",
+            "priority": "medium",
+            "description": "Generate Microsoft Word (DOCX) files from markdown content",
+            "promptTriggers": {
+                "keywords": [
+                    "docx",
+                    "word",
+                    "generate docx",
+                    "create word",
+                    "워드",
+                    "docx 생성",
+                    "워드 변환"
+                ],
+                "intentPatterns": [
+                    "(create|generate|make|build).*?(docx|word)",
+                    "(convert|export).*?(to|into).*?(docx|word)",
+                    "(docx|워드).*?(만들|생성|변환)"
+                ]
+            }
+        },
+        "footer-generator": {
+            "type": "domain",
+            "enforcement": "suggest",
+            "priority": "low",
+            "description": "Generate footer components - Mode 1: Common footer with 두온교육(주) × 미래이음연구소 info, Mode 2: Custom footer with user-provided content",
+            "promptTriggers": {
+                "keywords": [
+                    "footer",
+                    "푸터",
+                    "바닥글",
+                    "공통 푸터",
+                    "기본 푸터",
+                    "맞춤 푸터",
+                    "커스텀 푸터",
+                    "custom footer",
+                    "회사 정보",
+                    "company footer",
+                    "연락처"
+                ],
+                "intentPatterns": [
+                    "(create|generate|make|add).*?(footer|푸터|바닥글)",
+                    "(footer|푸터).*?(만들|생성|추가)",
+                    "(공통|기본|맞춤|커스텀).*?(푸터|footer)",
+                    "(common|default|custom).*?footer",
+                    "(회사|연락처).*?(정보|푸터)",
+                    "(company|contact).*?(info|footer)"
+                ]
+            }
+        }
+    },
+    "skillCombinations": {
+        "quick-convert": {
+            "description": "Quick markdown to EPUB conversion without AI features",
+            "skills": ["markdown-merger", "epub-generator"],
+            "triggers": [
+                "quick convert",
+                "fast epub",
+                "simple conversion",
+                "빠른 변환",
+                "간단히 변환"
+            ]
+        },
+        "styled-convert": {
+            "description": "Style analysis + EPUB conversion with auto theme/color",
+            "skills": ["markdown-merger", "content-style-analyzer", "epub-generator"],
+            "triggers": [
+                "styled convert",
+                "auto style",
+                "style epub",
+                "스타일 변환",
+                "자동 스타일",
+                "테마 자동"
+            ]
+        },
+        "full-pipeline": {
+            "description": "Complete publishing pipeline with all features including style analysis",
+            "skills": ["content-reassembler", "markdown-merger", "ebook-analyzer", "auto-editor", "content-optimizer", "content-style-analyzer", "cover-generator", "epub-generator", "pdf-generator"],
+            "triggers": [
+                "full pipeline",
+                "complete publishing",
+                "publish book",
+                "책 출판",
+                "전체 파이프라인"
+            ]
+        },
+        "quality-pipeline": {
+            "description": "Analysis and editing without generation",
+            "skills": ["ebook-analyzer", "auto-editor", "content-optimizer"],
+            "triggers": [
+                "check and edit",
+                "quality check",
+                "improve content",
+                "품질 개선",
+                "검사 및 편집"
+            ]
+        },
+        "ai-enhanced": {
+            "description": "Full AI-enhanced publishing",
+            "skills": ["auto-editor", "content-optimizer", "epub-generator", "pdf-generator"],
+            "triggers": [
+                "ai enhanced",
+                "smart publishing",
+                "ai 편집",
+                "스마트 출판"
+            ]
+        }
+    },
+    "profiles": {
+        "quick": {
+            "description": "Fast conversion without validation",
+            "skills": ["markdown-merger", "epub-generator"],
+            "options": {
+                "analyze": false,
+                "edit": false,
+                "optimize": false,
+                "auto_style": false
+            }
+        },
+        "standard": {
+            "description": "Balanced conversion with analysis and auto style",
+            "skills": ["markdown-merger", "ebook-analyzer", "content-style-analyzer", "epub-generator"],
+            "options": {
+                "analyze": true,
+                "edit": false,
+                "optimize": false,
+                "auto_style": true
+            }
+        },
+        "publishing": {
+            "description": "Full publishing with all features including style analysis",
+            "skills": ["content-reassembler", "markdown-merger", "ebook-analyzer", "auto-editor", "content-optimizer", "content-style-analyzer", "cover-generator", "epub-generator", "pdf-generator"],
+            "options": {
+                "analyze": true,
+                "edit": true,
+                "optimize": true,
+                "auto_style": true,
+                "generate_cover": true,
+                "formats": ["epub", "pdf"]
+            }
+        },
+        "korean": {
+            "description": "Korean language optimized with auto style",
+            "skills": ["markdown-merger", "ebook-analyzer", "auto-editor", "content-style-analyzer", "epub-generator"],
+            "options": {
+                "language": "ko",
+                "analyze": true,
+                "edit": true,
+                "auto_style": true,
+                "preset": "ebook"
+            }
+        },
+        "kindle": {
+            "description": "Amazon Kindle optimized with auto style",
+            "skills": ["markdown-merger", "ebook-analyzer", "content-style-analyzer", "epub-generator"],
+            "options": {
+                "platform": "kindle",
+                "analyze": true,
+                "auto_style": true
+            }
+        },
+        "ridibooks": {
+            "description": "Ridibooks platform optimized with auto style",
+            "skills": ["markdown-merger", "ebook-analyzer", "content-style-analyzer", "epub-generator"],
+            "options": {
+                "platform": "ridibooks",
+                "language": "ko",
+                "analyze": true,
+                "auto_style": true
+            }
+        }
+    },
+    "notes": {
+        "enforcement_types": {
+            "suggest": "Skill suggestion appears but doesn't block execution",
+            "block": "Requires skill to be used before proceeding",
+            "warn": "Shows warning but allows proceeding"
+        },
+        "priority_levels": {
+            "critical": "Always trigger when matched",
+            "high": "Trigger for most matches",
+            "medium": "Trigger for clear matches",
+            "low": "Trigger only for explicit matches"
+        }
+    }
+}
